@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#1a472a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>麻将计分</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="header">
+            <h1 class="logo">🀄 麻将计分</h1>
+        </header>
+
+        <!-- 底部导航 -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="record">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">录分</span>
+            </button>
+            <button class="nav-btn" data-tab="history">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">记录</span>
+            </button>
+            <button class="nav-btn" data-tab="stats">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">统计</span>
+            </button>
+            <button class="nav-btn" data-tab="rank">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-text">排行</span>
+            </button>
+            <button class="nav-btn" data-tab="players">
+                <span class="nav-icon">👥</span>
+                <span class="nav-text">玩家</span>
+            </button>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 录分页面 -->
+            <section class="tab-content active" id="record-tab">
+                <div class="card score-card">
+                    <h2 class="card-title">🎴 本局录分</h2>
+                    <p class="player-count" id="player-count">请先添加玩家</p>
+                    <div class="players-grid">
+                        <div class="player-input" data-player="0">
+                            <div class="player-select-wrapper">
+                                <span class="player-icon">🀀</span>
+                                <select class="player-selector">
+                                    <option value="">选择玩家</option>
+                                </select>
+                            </div>
+                            <div class="score-input-wrapper">
+                                <input type="text" class="score-input" value="0" inputmode="numeric" pattern="-?[0-9]*">
+                            </div>
+                            <div class="special-toggles">
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="qingtang-checkbox">
+                                    <span class="special-label">🧹 清塘</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="xianggong-checkbox">
+                                    <span class="special-label">🙈 相公</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="zhahu-checkbox">
+                                    <span class="special-label">💀 诈胡</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="player-input" data-player="1">
+                            <div class="player-select-wrapper">
+                                <span class="player-icon">🀁</span>
+                                <select class="player-selector">
+                                    <option value="">选择玩家</option>
+                                </select>
+                            </div>
+                            <div class="score-input-wrapper">
+                                <input type="text" class="score-input" value="0" inputmode="numeric" pattern="-?[0-9]*">
+                            </div>
+                            <div class="special-toggles">
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="qingtang-checkbox">
+                                    <span class="special-label">🧹 清塘</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="xianggong-checkbox">
+                                    <span class="special-label">🙈 相公</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="zhahu-checkbox">
+                                    <span class="special-label">💀 诈胡</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="player-input" data-player="2">
+                            <div class="player-select-wrapper">
+                                <span class="player-icon">🀂</span>
+                                <select class="player-selector">
+                                    <option value="">选择玩家</option>
+                                </select>
+                            </div>
+                            <div class="score-input-wrapper">
+                                <input type="text" class="score-input" value="0" inputmode="numeric" pattern="-?[0-9]*">
+                            </div>
+                            <div class="special-toggles">
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="qingtang-checkbox">
+                                    <span class="special-label">🧹 清塘</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="xianggong-checkbox">
+                                    <span class="special-label">🙈 相公</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="zhahu-checkbox">
+                                    <span class="special-label">💀 诈胡</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="player-input" data-player="3">
+                            <div class="player-select-wrapper">
+                                <span class="player-icon">🀃</span>
+                                <select class="player-selector">
+                                    <option value="">选择玩家</option>
+                                </select>
+                            </div>
+                            <div class="score-input-wrapper">
+                                <input type="text" class="score-input" value="0" inputmode="numeric" pattern="-?[0-9]*">
+                            </div>
+                            <div class="special-toggles">
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="qingtang-checkbox">
+                                    <span class="special-label">🧹 清塘</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="xianggong-checkbox">
+                                    <span class="special-label">🙈 相公</span>
+                                </label>
+                                <label class="special-toggle">
+                                    <input type="checkbox" class="zhahu-checkbox">
+                                    <span class="special-label">💀 诈胡</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="total-check">
+                        <span class="total-label">分数总和：</span>
+                        <span class="total-value" id="total-sum">0</span>
+                        <span class="total-status" id="total-status">✓</span>
+                    </div>
+                    <button class="submit-btn" id="submit-score" disabled>
+                        <span>确认录入</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 历史记录页面 -->
+            <section class="tab-content" id="history-tab">
+                <div class="card">
+                    <h2 class="card-title">📋 对局记录</h2>
+                    <div class="history-list" id="history-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">🀫</span>
+                            <p>暂无对局记录</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 统计页面 -->
+            <section class="tab-content" id="stats-tab">
+                <div class="card">
+                    <h2 class="card-title">📊 数据统计</h2>
+                    <div class="stats-container" id="stats-container">
+                        <div class="empty-state">
+                            <span class="empty-icon">🀫</span>
+                            <p>暂无统计数据</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 排行榜页面 -->
+            <section class="tab-content" id="rank-tab">
+                <div class="card">
+                    <h2 class="card-title">🏆 排行榜</h2>
+                    <div class="rank-mode-tabs">
+                        <button class="rank-mode-btn active" data-mode="avg">平均分</button>
+                        <button class="rank-mode-btn" data-mode="total">总分</button>
+                        <button class="rank-mode-btn" data-mode="games">对局数</button>
+                    </div>
+                    <div class="rank-list" id="rank-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">🀫</span>
+                            <p>暂无排行数据</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 玩家管理页面 -->
+            <section class="tab-content" id="players-tab">
+                <div class="card">
+                    <h2 class="card-title">👥 玩家管理</h2>
+                    <div class="add-player-form">
+                        <div class="avatar-upload" id="avatar-upload">
+                            <span class="avatar-preview" id="avatar-preview">📷</span>
+                            <input type="file" id="avatar-input" accept="image/*" hidden>
+                        </div>
+                        <input type="text" id="new-player-name" class="add-player-input" placeholder="输入玩家名称" maxlength="10">
+                        <button class="add-player-btn" id="add-player-btn">✓ 确定</button>
+                    </div>
+                    <div class="player-list" id="player-list">
+                        <div class="empty-state">
+                            <span class="empty-icon">👤</span>
+                            <p>暂无玩家，请添加</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 编辑玩家弹窗 -->
+            <div class="modal-overlay" id="edit-player-modal">
+                <div class="modal-content">
+                    <h3 class="modal-title">编辑玩家</h3>
+                    <div class="modal-form">
+                        <div class="edit-avatar-upload" id="edit-avatar-upload">
+                            <span class="avatar-preview" id="edit-avatar-preview">👤</span>
+                            <input type="file" id="edit-avatar-input" accept="image/*" hidden>
+                            <span class="avatar-hint">点击更换头像</span>
+                        </div>
+                        <input type="text" id="edit-player-name" class="modal-input" placeholder="玩家名称" maxlength="10">
+                    </div>
+                    <div class="modal-actions">
+                        <button class="modal-btn cancel" id="edit-cancel-btn">取消</button>
+                        <button class="modal-btn confirm" id="edit-confirm-btn">保存</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 玩家个人数据弹窗 -->
+            <div class="modal-overlay" id="player-profile-modal">
+                <div class="modal-content profile-modal">
+                    <button class="profile-close-btn" id="profile-close-btn">✕</button>
+                    <div class="profile-header">
+                        <span class="profile-avatar" id="profile-avatar">👤</span>
+                        <h3 class="profile-name" id="profile-name">玩家名</h3>
+                    </div>
+                    
+                    <!-- 五维图 -->
+                    <div class="radar-chart-container">
+                        <canvas id="radar-chart" width="240" height="240"></canvas>
+                    </div>
+                    
+                    <!-- 统计数据 -->
+                    <div class="profile-stats">
+                        <div class="profile-stat-row">
+                            <div class="profile-stat-item">
+                                <span class="profile-stat-label">对局总数</span>
+                                <span class="profile-stat-value" id="profile-games">0</span>
+                            </div>
+                            <div class="profile-stat-item">
+                                <span class="profile-stat-label">总分</span>
+                                <span class="profile-stat-value" id="profile-total">0</span>
+                            </div>
+                        </div>
+                        <div class="profile-stat-row">
+                            <div class="profile-stat-item">
+                                <span class="profile-stat-label">平均分</span>
+                                <span class="profile-stat-value" id="profile-avg">0</span>
+                            </div>
+                            <div class="profile-stat-item">
+                                <span class="profile-stat-label">最高分</span>
+                                <span class="profile-stat-value" id="profile-max">0</span>
+                            </div>
+                            <div class="profile-stat-item">
+                                <span class="profile-stat-label">最低分</span>
+                                <span class="profile-stat-value" id="profile-min">0</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 名次统计 -->
+                        <div class="profile-rank-stats">
+                            <h4 class="profile-section-title">📊 名次分布</h4>
+                            <div class="rank-distribution">
+                                <div class="rank-bar-item">
+                                    <span class="rank-label">🥇 一位</span>
+                                    <div class="rank-bar-wrapper">
+                                        <div class="rank-bar rank-1" id="rank-bar-1"></div>
+                                    </div>
+                                    <span class="rank-percent" id="rank-percent-1">0%</span>
+                                </div>
+                                <div class="rank-bar-item">
+                                    <span class="rank-label">🥈 二位</span>
+                                    <div class="rank-bar-wrapper">
+                                        <div class="rank-bar rank-2" id="rank-bar-2"></div>
+                                    </div>
+                                    <span class="rank-percent" id="rank-percent-2">0%</span>
+                                </div>
+                                <div class="rank-bar-item">
+                                    <span class="rank-label">🥉 三位</span>
+                                    <div class="rank-bar-wrapper">
+                                        <div class="rank-bar rank-3" id="rank-bar-3"></div>
+                                    </div>
+                                    <span class="rank-percent" id="rank-percent-3">0%</span>
+                                </div>
+                                <div class="rank-bar-item">
+                                    <span class="rank-label">💔 四位</span>
+                                    <div class="rank-bar-wrapper">
+                                        <div class="rank-bar rank-4" id="rank-bar-4"></div>
+                                    </div>
+                                    <span class="rank-percent" id="rank-percent-4">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 特殊统计 -->
+                        <div class="profile-special-stats">
+                            <h4 class="profile-section-title">🎯 特殊战绩</h4>
+                            <div class="special-stat-row">
+                                <div class="special-stat-item">
+                                    <span class="special-stat-icon">🥀</span>
+                                    <span class="special-stat-label">黑锅子</span>
+                                    <span class="special-stat-value" id="profile-heiguozi">0次 (0%)</span>
+                                </div>
+                                <div class="special-stat-item">
+                                    <span class="special-stat-icon">🧹</span>
+                                    <span class="special-stat-label">清塘</span>
+                                    <span class="special-stat-value" id="profile-qingtang">0次 (0%)</span>
+                                </div>
+                            </div>
+                            <div class="special-stat-row">
+                                <div class="special-stat-item">
+                                    <span class="special-stat-icon">🙈</span>
+                                    <span class="special-stat-label">相公</span>
+                                    <span class="special-stat-value" id="profile-xianggong">0次 (0%)</span>
+                                </div>
+                                <div class="special-stat-item">
+                                    <span class="special-stat-icon">💀</span>
+                                    <span class="special-stat-label">诈胡</span>
+                                    <span class="special-stat-value" id="profile-zhahu">0次 (0%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

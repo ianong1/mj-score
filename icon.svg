@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#1a472a"/>
+  <rect x="60" y="60" width="392" height="392" rx="40" fill="#0d1f17" stroke="#d4a853" stroke-width="8"/>
+  
+  <!-- 麻将牌背景 -->
+  <rect x="140" y="120" width="100" height="140" rx="12" fill="#f5f0e6"/>
+  <rect x="272" y="120" width="100" height="140" rx="12" fill="#f5f0e6"/>
+  <rect x="140" y="280" width="100" height="140" rx="12" fill="#f5f0e6"/>
+  <rect x="272" y="280" width="100" height="140" rx="12" fill="#f5f0e6"/>
+  
+  <!-- 麻将牌上的图案 -->
+  <circle cx="190" cy="190" r="25" fill="#c94040"/>
+  <circle cx="322" cy="190" r="25" fill="#2d6b42"/>
+  <circle cx="190" cy="350" r="25" fill="#2d6b42"/>
+  <circle cx="322" cy="350" r="25" fill="#d4a853"/>
+  
+  <!-- 装饰线条 -->
+  <path d="M100 256 L412 256" stroke="#d4a853" stroke-width="3" stroke-dasharray="10 5"/>
+</svg>
+
